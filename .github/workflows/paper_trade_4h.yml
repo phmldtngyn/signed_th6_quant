@@ -1,0 +1,51 @@
+name: Live 4h Paper Trade (Crypto Top-15, Hyperliquid)
+
+on:
+  schedule:
+    # Runs 5 minutes after every 4h UTC candle close (00:05, 04:05, 08:05, 12:05, 16:05, 20:05)
+    - cron: "5 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      universe:
+        description: "Crypto universe (top15 or top6)"
+        required: true
+        default: "top15"
+      capital:
+        description: "Virtual paper capital (USD)"
+        required: true
+        default: "1000"
+
+permissions:
+  contents: write
+
+jobs:
+  paper-step-4h:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run 4h Paper Engine Step (Hyperliquid)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          UNIV="${{ github.event.inputs.universe || 'top15' }}"
+          CAP="${{ github.event.inputs.capital || '1000' }}"
+          python3 run_daily_paper.py --market crypto --universe "$UNIV" --interval 4h --capital "$CAP" --min-notional 0
+
+      - name: Commit Immutable OOS Ledger & State
+        run: |
+          git config user.name "signed-th6-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "chore(oos): 4h paper step $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

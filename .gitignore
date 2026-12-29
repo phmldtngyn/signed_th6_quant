@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+*.log
+# Keep data/ tracked for immutable GitHub Actions OOS paper-trading history
+!data/
+!data/*.csv
+!data/*.json

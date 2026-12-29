@@ -1,0 +1,39 @@
+name: Daily FX Paper Trade (Optional Benchmark)
+
+on:
+  workflow_dispatch:
+  # Uncomment below to run automatically after NY FX close Mon-Fri
+  # schedule:
+  #   - cron: "45 21 * * 1-5"
+
+permissions:
+  contents: write
+
+jobs:
+  paper-step-fx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Daily FX Paper Step
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 run_daily_paper.py --market fx --capital 10000 --min-notional 0
+
+      - name: Commit Immutable FX OOS Ledger
+        run: |
+          git config user.name "signed-th6-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "chore(oos-fx): daily paper step $(date -u +%Y-%m-%d)"
+          git push
