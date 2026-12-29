@@ -3,7 +3,7 @@ name: Live 4h Paper Trade (Crypto Top-15, Hyperliquid)
 on:
   schedule:
     # Runs 5 minutes after every 4h UTC candle close (00:05, 04:05, 08:05, 12:05, 16:05, 20:05)
-    - cron: "5 */4 * * *"
+    - cron: "17 */4 * * *"
   workflow_dispatch:
     inputs:
       universe:
