@@ -1,0 +1,2 @@
+date,equity_usd,daily_net_pnl_usd,daily_ret_pct,spot_pnl_usd,carry_pnl_usd,fee_usd,turnover,gross_lev,dd_pct,brake,weights
+2026-12-29 00:00,999.968,-0.032,-0.0032,0.0,0.0,0.032,0.1598,0.1598,0.0,0,BTC:-0.03|ETH:+0.01|SOL:+0.01|BNB:-0.00|XRP:+0.01|DOGE:-0.00|AVAX:+0.02|SUI:-0.00|ADA:+0.03|DOT:+0.01|LINK:-0.03|AAVE:+0.00|UNI:-0.00|ARB:+0.00|LTC:-0.01
